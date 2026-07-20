@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+/* ========================================
+   花衣庵 / Hanagoromo An — Design System
+   ======================================== */
+
+@theme {
+  /* Brand Colors */
+  --color-ivory: #FAF6F0;
+  --color-ivory-warm: #F5EDE0;
+  --color-indigo: #1B2A4A;
+  --color-indigo-deep: #0F1B33;
+  --color-indigo-light: #2D4066;
+  --color-sakura: #D4A0A0;
+  --color-sakura-muted: #C8919B;
+  --color-sakura-pale: #F0DDD8;
+  --color-gold: #C9A96E;
+  --color-gold-light: #D4BA86;
+  --color-gold-thread: #BFA15E;
+  --color-charcoal: #2C2C2C;
+  --color-charcoal-light: #4A4A4A;
+  --color-washi: #EDE8DF;
+  --color-washi-dark: #D6CFC2;
+  --color-sumi: #1A1A1A;
+  --color-kitsune: #8B6F4E;
+
+  /* Fonts */
+  --font-serif-jp: "Noto Serif JP", "游明朝", "Yu Mincho", serif;
+  --font-sans-jp: "Noto Sans JP", "游ゴシック", "Yu Gothic", sans-serif;
+
+  /* Animations */
+  --animate-fabric-wave: fabric-wave 12s ease-in-out infinite;
+  --animate-fabric-wave-slow: fabric-wave-slow 18s ease-in-out infinite;
+  --animate-float-petal: float-petal 20s ease-in-out infinite;
+  --animate-float-petal-alt: float-petal-alt 25s ease-in-out infinite;
+  --animate-fade-in-up: fade-in-up 0.8s ease-out forwards;
+  --animate-shimmer: shimmer 3s ease-in-out infinite;
+  --animate-breathe: breathe 4s ease-in-out infinite;
+}
+
+/* Keyframes */
+@keyframes fabric-wave {
+  0%, 100% { transform: translateX(0) skewY(0deg); }
+  25% { transform: translateX(-8px) skewY(0.5deg); }
+  50% { transform: translateX(0) skewY(-0.3deg); }
+  75% { transform: translateX(8px) skewY(0.5deg); }
+}
+
+@keyframes fabric-wave-slow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-6px) rotate(0.3deg); }
+  66% { transform: translateY(4px) rotate(-0.2deg); }
+}
+
+@keyframes float-petal {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  50% { transform: translate(80px, -120px) rotate(180deg); opacity: 0.4; }
+  90% { opacity: 0.1; }
+  100% { transform: translate(160px, -240px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes float-petal-alt {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.5; }
+  50% { transform: translate(-60px, -100px) rotate(-180deg); opacity: 0.3; }
+  85% { opacity: 0.1; }
+  100% { transform: translate(-120px, -200px) rotate(-360deg); opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes timeline-draw {
+  from { stroke-dashoffset: 600; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ========================================
+   Global Styles
+   ======================================== */
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans-jp);
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-sakura-pale);
+  color: var(--color-indigo-deep);
+}
+
+/* Headings use serif */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif-jp);
+}
+
+/* ========================================
+   Scroll Reveal Utility
+   ======================================== */
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.scroll-reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ========================================
+   Hero Fabric SVG Layers
+   ======================================== */
+
+.fabric-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fabric-layer svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ========================================
+   Collection Card Hover
+   ======================================== */
+
+.collection-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collection-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 60px rgba(27, 42, 74, 0.12),
+              0 0 0 1px rgba(201, 169, 110, 0.15);
+}
+
+.collection-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(201, 169, 110, 0) 0%,
+    rgba(201, 169, 110, 0.08) 50%,
+    rgba(201, 169, 110, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.collection-card:hover::after {
+  opacity: 1;
+}
+
+/* ========================================
+   Service Card Hover
+   ======================================== */
+
+.service-card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  border: 1px solid transparent;
+}
+
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(27, 42, 74, 0.08);
+  border-color: rgba(201, 169, 110, 0.2);
+}
+
+/* ========================================
+   Fabric Swatch Hover
+   ======================================== */
+
+.swatch-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.swatch-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 30px rgba(27, 42, 74, 0.1);
+}
+
+/* ========================================
+   Timeline
+   ======================================== */
+
+.timeline-step {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.timeline-step.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.timeline-connector {
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-gold), var(--color-gold-light));
+  transition: height 0.8s ease-out;
+}
+
+/* ========================================
+   Gold Accent Divider
+   ======================================== */
+
+.gold-divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  margin: 0 auto;
+}
+
+/* ========================================
+   Button Styles
+   ======================================== */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background-color: var(--color-indigo);
+  color: var(--color-ivory);
+  font-family: var(--font-serif-jp);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  border: 1px solid transparent;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 110, 0.15), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-indigo-light);
+  border-color: var(--color-gold);
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background-color: transparent;
+  color: var(--color-indigo);
+  font-family: var(--font-serif-jp);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--color-gold);
+  transition: all 0.4s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-indigo);
+  color: var(--color-ivory);
+  border-color: var(--color-indigo);
+}
+
+/* ========================================
+   Reduce motion for users who prefer it
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal-left,
+  .scroll-reveal-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .timeline-step {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .collection-card,
+  .service-card,
+  .swatch-card {
+    transition: none;
+  }
+}
+
+/* ========================================
+   Mobile: Reduce heavy animations
+   ======================================== */
+
+@media (max-width: 768px) {
+  .fabric-layer svg {
+    opacity: 0.5;
+  }
+}
