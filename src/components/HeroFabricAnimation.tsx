@@ -60,7 +60,7 @@ export default function HeroFabricAnimation() {
       />
 
       {/* Floating petals - CSS only */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden hidden sm:block" aria-hidden="true">
         {[
           { left: "10%", top: "60%", delay: "0s", size: 6 },
           { left: "25%", top: "75%", delay: "4s", size: 4 },

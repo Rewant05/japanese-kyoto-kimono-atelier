@@ -77,22 +77,21 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-16 pt-8 border-t border-[var(--color-ivory)]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[var(--color-ivory)]/40">
-            © {new Date().getFullYear()} 花衣庵 Hanagoromo An. All rights
-            reserved.
+            © {new Date().getFullYear()} 花衣庵 All rights reserved.
           </p>
           <div className="flex items-center gap-4 text-xs text-[var(--color-ivory)]/40">
             <Link
               href="/privacy-policy"
               className="hover:text-[var(--color-ivory)]/70 transition-colors"
             >
-              Privacy
+              プライバシーポリシー
             </Link>
             <span>·</span>
             <Link
               href="/terms-and-conditions"
               className="hover:text-[var(--color-ivory)]/70 transition-colors"
             >
-              Terms
+              利用規約
             </Link>
           </div>
         </div>

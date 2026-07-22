@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 const swatches = [
@@ -9,6 +10,7 @@ const swatches = [
     color: "#F5EDE0",
     borderColor: "#D6CFC2",
     description: "細かなシボが特徴の正絹。柔らかな光沢と上品な落ち感を持ちます。",
+    image: "/images/collection-harugasumi.png",
   },
   {
     nameJa: "紬 大島",
@@ -17,6 +19,7 @@ const swatches = [
     borderColor: "#4A4A4A",
     description: "泥染めによる深い黒褐色。軽くて丈夫、独特の艶やかさ。",
     textLight: true,
+    image: "/images/hero-kimono.png",
   },
   {
     nameJa: "紗 絽",
@@ -24,6 +27,7 @@ const swatches = [
     color: "#E8E4D8",
     borderColor: "#C9A96E",
     description: "夏の薄物。透け感のある織りが涼やかな印象を生みます。",
+    image: "/images/collection-tsukishiro.png",
   },
   {
     nameJa: "金襴 錦",
@@ -31,6 +35,7 @@ const swatches = [
     color: "#C9A96E",
     borderColor: "#BFA15E",
     description: "金糸を織り込んだ豪華な生地。帯地や礼装に用いられます。",
+    image: "/images/collection-momiji.png",
   },
   {
     nameJa: "絞り 鹿の子",
@@ -38,6 +43,7 @@ const swatches = [
     color: "#D4A0A0",
     borderColor: "#C8919B",
     description: "一粒ずつ手で絞る疋田絞り。立体的な凹凸が美しい陰影を生みます。",
+    image: "/images/collection-yozakura.png",
   },
   {
     nameJa: "藍染 木綿",
@@ -46,6 +52,7 @@ const swatches = [
     borderColor: "#2D4066",
     description: "天然藍で染め上げた木綿。洗うほどに深まる藍の色合い。",
     textLight: true,
+    image: "/images/showcase-iromuji.png",
   },
 ];
 
@@ -76,18 +83,24 @@ export default function FabricSwatches() {
               style={{ transitionDelay: `${i * 0.08}s` }}
             >
               <div
-                className="w-full aspect-square rounded-sm mb-3 relative overflow-hidden"
+                className="w-full aspect-square rounded-sm mb-3 relative overflow-hidden group"
                 style={{
                   backgroundColor: swatch.color,
                   border: `1px solid ${swatch.borderColor}`,
                 }}
               >
-                {/* Subtle fabric texture */}
+                <Image
+                  src={swatch.image}
+                  alt={swatch.nameJa}
+                  fill
+                  className="object-cover opacity-80 mix-blend-multiply transition-transform duration-700 group-hover:scale-110"
+                />
+                {/* Subtle fabric texture overlay */}
                 <div
-                  className="absolute inset-0 opacity-[0.08]"
+                  className="absolute inset-0 opacity-[0.1]"
                   style={{
                     backgroundImage:
-                      "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px)",
+                      "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.05) 2px, rgba(0,0,0,0.05) 4px)",
                   }}
                 />
               </div>

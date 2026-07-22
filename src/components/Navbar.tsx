@@ -39,9 +39,9 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-[var(--color-ivory)]/95 backdrop-blur-md shadow-[0_1px_0_rgba(201,169,110,0.2)]"
+      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-500 ${
+        scrolled || isOpen
+          ? "bg-[var(--color-ivory)]/98 backdrop-blur-md shadow-[0_1px_0_rgba(201,169,110,0.2)]"
           : "bg-transparent"
       }`}
     >
@@ -80,23 +80,23 @@ export default function Navbar() {
           {/* Hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden relative w-8 h-8 flex flex-col items-center justify-center gap-1.5"
+            className="lg:hidden relative w-10 h-10 flex items-center justify-center"
             aria-label="メニュー"
             aria-expanded={isOpen}
           >
             <span
-              className={`block w-5 h-[1.5px] bg-[var(--color-indigo)] transition-all duration-300 ${
-                isOpen ? "rotate-45 translate-y-[4.5px]" : ""
+              className={`absolute w-6 h-[1.5px] bg-[var(--color-indigo)] transition-all duration-300 ${
+                isOpen ? "rotate-45" : "-translate-y-2"
               }`}
             />
             <span
-              className={`block w-5 h-[1.5px] bg-[var(--color-indigo)] transition-all duration-300 ${
+              className={`absolute w-6 h-[1.5px] bg-[var(--color-indigo)] transition-all duration-300 ${
                 isOpen ? "opacity-0" : ""
               }`}
             />
             <span
-              className={`block w-5 h-[1.5px] bg-[var(--color-indigo)] transition-all duration-300 ${
-                isOpen ? "-rotate-45 -translate-y-[4.5px]" : ""
+              className={`absolute w-6 h-[1.5px] bg-[var(--color-indigo)] transition-all duration-300 ${
+                isOpen ? "-rotate-45" : "translate-y-2"
               }`}
             />
           </button>
@@ -126,9 +126,6 @@ export default function Navbar() {
             >
               <span className="block font-[var(--font-serif-jp)] text-xl text-[var(--color-indigo)] group-hover:text-[var(--color-gold)] transition-colors">
                 {link.label}
-              </span>
-              <span className="block text-[10px] text-[var(--color-charcoal-light)] tracking-[0.15em] uppercase mt-1">
-                {link.en}
               </span>
             </Link>
           ))}

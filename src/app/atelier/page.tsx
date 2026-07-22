@@ -46,24 +46,31 @@ export default function AtelierPage() {
                   name: "染色室",
                   en: "Dyeing Studio",
                   desc: "天然染料と化学染料を使い分ける染色の場。友禅染め・ぼかし染め・絞り染めの作業が行われます。",
-                  gradient: "from-[#C8B8D4] to-[#E8DFD0]",
+                  image: "/images/workshop-dyeing.png",
                 },
                 {
                   name: "織場",
                   en: "Weaving Room",
                   desc: "西陣の手機を備えた織場。綴織・紋織など、一目ずつ丹念に織り上げる空間です。",
-                  gradient: "from-[#D6CFC2] to-[#EDE8DF]",
+                  image: "/images/workshop-weaving.png",
                 },
                 {
                   name: "仕立場",
                   en: "Tailoring Atelier",
                   desc: "自然光が差し込む和室で、熟練の和裁師が一針ずつ手縫いで仕立てます。",
-                  gradient: "from-[#F5EDE0] to-[#FAF6F0]",
+                  image: "/images/workshop-tailoring.png",
                 },
               ].map((space) => (
-                <div key={space.en} className="service-card bg-[var(--color-washi)] overflow-hidden">
-                  <div className={`h-40 bg-gradient-to-br ${space.gradient} relative`}>
-                    <div className="absolute bottom-3 left-3 font-[var(--font-serif-jp)] text-lg text-[var(--color-indigo)]/30">
+                <div key={space.en} className="service-card bg-[var(--color-washi)] overflow-hidden group">
+                  <div className="h-48 relative overflow-hidden">
+                    <Image
+                      src={space.image}
+                      alt={space.name}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-500" />
+                    <div className="absolute bottom-3 left-3 bg-white/80 backdrop-blur-sm px-2 py-1 rounded text-sm text-[var(--color-indigo)] font-[var(--font-serif-jp)]">
                       {space.name.charAt(0)}
                     </div>
                   </div>
