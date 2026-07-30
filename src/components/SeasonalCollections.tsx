@@ -85,6 +85,7 @@ export default function SeasonalCollections() {
                   src={col.image}
                   alt={col.nameJa}
                   fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/10 transition-opacity duration-500 group-hover:opacity-0" />

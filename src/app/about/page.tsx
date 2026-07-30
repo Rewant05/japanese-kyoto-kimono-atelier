@@ -62,6 +62,7 @@ export default function AboutPage() {
                   src="/images/hero-kimono.png"
                   alt="Philosophy - Luxurious Kimono Fabric"
                   fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-1000 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-700" />

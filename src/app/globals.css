@@ -102,8 +102,19 @@
    Global Styles
    ======================================== */
 
+:root {
+  --nav-height: 4rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --nav-height: 5rem;
+  }
+}
+
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
   overflow-x: hidden;
 }
 
@@ -363,6 +374,15 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 768px) {
   .fabric-layer svg {
-    opacity: 0.5;
+    opacity: 0.35;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .scroll-reveal,
+  .scroll-reveal-left,
+  .scroll-reveal-right {
+    transform: translateY(18px);
+    transition-duration: 0.45s;
   }
 }

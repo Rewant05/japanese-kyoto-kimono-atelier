@@ -25,16 +25,44 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Prevent body scroll when menu is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return;
+
+    const scrollY = window.scrollY;
+    const bodyStyle = document.body.style;
+    const previousPosition = bodyStyle.position;
+    const previousTop = bodyStyle.top;
+    const previousWidth = bodyStyle.width;
+    const previousOverflow = bodyStyle.overflow;
+    const previousOverscrollBehavior = bodyStyle.overscrollBehavior;
+
+    bodyStyle.position = "fixed";
+    bodyStyle.top = `-${scrollY}px`;
+    bodyStyle.width = "100%";
+    bodyStyle.overflow = "hidden";
+    bodyStyle.overscrollBehavior = "none";
+
     return () => {
-      document.body.style.overflow = "";
+      bodyStyle.position = previousPosition;
+      bodyStyle.top = previousTop;
+      bodyStyle.width = previousWidth;
+      bodyStyle.overflow = previousOverflow;
+      bodyStyle.overscrollBehavior = previousOverscrollBehavior;
+      window.scrollTo(0, scrollY);
     };
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
   return (
@@ -46,17 +74,17 @@ export default function Navbar() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+        <div className="flex h-[var(--nav-height)] items-center justify-between">
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 group"
+            className="group flex min-w-0 items-center gap-2 leading-none"
             onClick={() => setIsOpen(false)}
           >
-            <span className="font-[var(--font-serif-jp)] text-xl sm:text-2xl font-semibold text-[var(--color-indigo)] tracking-wider">
+            <span className="block whitespace-nowrap font-[var(--font-serif-jp)] text-xl sm:text-2xl font-semibold leading-none text-[var(--color-indigo)] tracking-wider">
               花衣庵
             </span>
-            <span className="hidden sm:inline text-[10px] text-[var(--color-gold)] tracking-[0.2em] uppercase font-light">
+            <span className="hidden sm:block text-[10px] text-[var(--color-gold)] tracking-[0.2em] uppercase font-light leading-none">
               Hanagoromo An
             </span>
           </Link>
@@ -80,7 +108,7 @@ export default function Navbar() {
           {/* Hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden relative w-10 h-10 flex items-center justify-center"
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center lg:hidden"
             aria-label="メニュー"
             aria-expanded={isOpen}
           >
@@ -105,26 +133,27 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`lg:hidden fixed inset-0 top-16 bg-[var(--color-ivory)]/98 backdrop-blur-lg transition-all duration-500 ${
+        aria-hidden={!isOpen}
+        className={`fixed bottom-0 left-0 right-0 top-[var(--nav-height)] z-[90] overflow-y-auto overscroll-contain bg-[var(--color-ivory)]/98 backdrop-blur-lg transition-all duration-300 lg:hidden ${
           isOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+            ? "translate-y-0 opacity-100 pointer-events-auto"
+            : "-translate-y-2 opacity-0 pointer-events-none"
         }`}
       >
-        <div className="flex flex-col items-center justify-center h-full gap-6 pb-20">
+        <div className="mx-auto flex min-h-full w-full max-w-sm flex-col items-stretch justify-center gap-2 px-6 py-10">
           {navLinks.map((link, i) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="group text-center"
+              className="group flex min-h-12 items-center justify-center text-center"
               style={{
                 opacity: isOpen ? 1 : 0,
                 transform: isOpen ? "translateY(0)" : "translateY(20px)",
                 transition: `all 0.4s ease ${i * 0.06}s`,
               }}
             >
-              <span className="block font-[var(--font-serif-jp)] text-xl text-[var(--color-indigo)] group-hover:text-[var(--color-gold)] transition-colors">
+              <span className="block max-w-full break-keep font-[var(--font-serif-jp)] text-xl leading-tight text-[var(--color-indigo)] transition-colors group-hover:text-[var(--color-gold)]">
                 {link.label}
               </span>
             </Link>

@@ -1,8 +1,6 @@
-"use client";
-
 export default function HeroFabricAnimation() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[var(--color-ivory)]">
+    <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-[var(--color-ivory)]">
       {/* Background fabric wave layers — pure CSS/SVG */}
       <div className="fabric-layer opacity-20" aria-hidden="true">
         <svg

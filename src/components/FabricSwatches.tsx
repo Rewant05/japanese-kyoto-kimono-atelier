@@ -93,6 +93,7 @@ export default function FabricSwatches() {
                   src={swatch.image}
                   alt={swatch.nameJa}
                   fill
+                  sizes="(min-width: 1024px) 16vw, (min-width: 640px) 33vw, 50vw"
                   className="object-cover opacity-80 mix-blend-multiply transition-transform duration-700 group-hover:scale-110"
                 />
                 {/* Subtle fabric texture overlay */}
