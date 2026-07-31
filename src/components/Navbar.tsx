@@ -20,36 +20,12 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+      if (isOpen) {
+        setIsOpen(false);
+      }
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const scrollY = window.scrollY;
-    const bodyStyle = document.body.style;
-    const previousPosition = bodyStyle.position;
-    const previousTop = bodyStyle.top;
-    const previousWidth = bodyStyle.width;
-    const previousOverflow = bodyStyle.overflow;
-    const previousOverscrollBehavior = bodyStyle.overscrollBehavior;
-
-    bodyStyle.position = "fixed";
-    bodyStyle.top = `-${scrollY}px`;
-    bodyStyle.width = "100%";
-    bodyStyle.overflow = "hidden";
-    bodyStyle.overscrollBehavior = "none";
-
-    return () => {
-      bodyStyle.position = previousPosition;
-      bodyStyle.top = previousTop;
-      bodyStyle.width = previousWidth;
-      bodyStyle.overflow = previousOverflow;
-      bodyStyle.overscrollBehavior = previousOverscrollBehavior;
-      window.scrollTo(0, scrollY);
-    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -108,22 +84,22 @@ export default function Navbar() {
           {/* Hamburger */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="relative flex h-11 w-11 shrink-0 items-center justify-center lg:hidden"
+            className="relative -mr-2 flex h-12 w-12 shrink-0 items-center justify-center overflow-visible lg:hidden"
             aria-label="メニュー"
             aria-expanded={isOpen}
           >
             <span
-              className={`absolute w-6 h-[1.5px] bg-[var(--color-indigo)] transition-all duration-300 ${
+              className={`absolute h-[1.5px] w-5 origin-center bg-[var(--color-indigo)] transition-all duration-300 ${
                 isOpen ? "rotate-45" : "-translate-y-2"
               }`}
             />
             <span
-              className={`absolute w-6 h-[1.5px] bg-[var(--color-indigo)] transition-all duration-300 ${
+              className={`absolute h-[1.5px] w-5 bg-[var(--color-indigo)] transition-all duration-300 ${
                 isOpen ? "opacity-0" : ""
               }`}
             />
             <span
-              className={`absolute w-6 h-[1.5px] bg-[var(--color-indigo)] transition-all duration-300 ${
+              className={`absolute h-[1.5px] w-5 origin-center bg-[var(--color-indigo)] transition-all duration-300 ${
                 isOpen ? "-rotate-45" : "translate-y-2"
               }`}
             />
@@ -134,26 +110,26 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div
         aria-hidden={!isOpen}
-        className={`fixed bottom-0 left-0 right-0 top-[var(--nav-height)] z-[90] overflow-y-auto overscroll-contain bg-[var(--color-ivory)]/98 backdrop-blur-lg transition-all duration-300 lg:hidden ${
+        className={`absolute left-0 right-0 top-full border-y border-[var(--color-gold)]/20 bg-[var(--color-ivory)]/98 shadow-[0_16px_36px_rgba(27,42,74,0.12)] backdrop-blur-lg transition-all duration-300 lg:hidden ${
           isOpen
             ? "translate-y-0 opacity-100 pointer-events-auto"
-            : "-translate-y-2 opacity-0 pointer-events-none"
+            : "-translate-y-3 opacity-0 pointer-events-none"
         }`}
       >
-        <div className="mx-auto flex min-h-full w-full max-w-sm flex-col items-stretch justify-center gap-2 px-6 py-10">
+        <div className="mx-auto grid w-full max-w-sm grid-cols-1 gap-1 px-6 py-5">
           {navLinks.map((link, i) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="group flex min-h-12 items-center justify-center text-center"
+              className="group flex min-h-11 items-center justify-center text-center"
               style={{
                 opacity: isOpen ? 1 : 0,
-                transform: isOpen ? "translateY(0)" : "translateY(20px)",
-                transition: `all 0.4s ease ${i * 0.06}s`,
+                transform: isOpen ? "translateY(0)" : "translateY(12px)",
+                transition: `all 0.3s ease ${i * 0.04}s`,
               }}
             >
-              <span className="block max-w-full break-keep font-[var(--font-serif-jp)] text-xl leading-tight text-[var(--color-indigo)] transition-colors group-hover:text-[var(--color-gold)]">
+              <span className="block max-w-full break-keep font-[var(--font-serif-jp)] text-lg leading-tight text-[var(--color-indigo)] transition-colors group-hover:text-[var(--color-gold)]">
                 {link.label}
               </span>
             </Link>
